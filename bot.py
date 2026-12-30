@@ -165,7 +165,7 @@ class Bot:
         equity = float(acct.get("equity") or acct.get("cash") or 0)
         held = {s: 0.0 for s in SYMBOLS}
         pos = http_json(f"{self.base_url}/v1/positions", api_key=self.api_key)
-        rows = pos.get("positions", pos) if isinstance(pos, dict) else pos
+        rows = (pos.get("items") or pos.get("positions") or []) if isinstance(pos, dict) else pos
         for row in rows or []:
             sym = row.get("symbol")
             if sym in held:

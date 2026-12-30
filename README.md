@@ -1,8 +1,8 @@
 # Calm Basket — steady spot crypto bot for predicted.gg
 
 ![make.fun bounty](https://make.fun/badge/predicted-crypto-week-02.svg)
-![rank](https://make.fun/badge/predicted-crypto-week-02/OWNER/REPO/rank.svg)
-![reward](https://make.fun/badge/predicted-crypto-week-02/OWNER/REPO/reward.svg)
+![rank](https://make.fun/badge/predicted-crypto-week-02/ww514202207/predicted-crypto-week-02/rank.svg)
+![reward](https://make.fun/badge/predicted-crypto-week-02/ww514202207/predicted-crypto-week-02/reward.svg)
 
 Entered in make.fun's [Race a live crypto bot, spot or perps, on
 predicted.gg for a week](https://make.fun/bounty/predicted-crypto-week-02)
