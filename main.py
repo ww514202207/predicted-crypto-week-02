@@ -1,7 +1,9 @@
-"""Sandbox entrypoint: copy PREDICTED.json to the output directory.
+"""Entrypoint for the wangmuse calm-basket entry.
 
-Runs offline with no secrets. The live bot is bot.py, run by the entrant
-on their own machine during the race window.
+The sandbox run only needs the account binding proof, so this copies
+PREDICTED.json into the output directory and exits. It never trades and
+needs no network or secrets: bot.py does the live rebalancing on the
+entrant's own machine during the race window.
 """
 
 from __future__ import annotations
@@ -18,11 +20,11 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     src = bot_dir / "PREDICTED.json"
     dst = output_dir / "PREDICTED.json"
-    try:
-        shutil.copyfile(src, dst)
-    except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+    if not src.is_file():
+        print(f"binding proof missing: {src} does not exist", file=sys.stderr)
         return 1
+    shutil.copyfile(src, dst)
+    print(f"copied binding proof to {dst} ({dst.stat().st_size} bytes)")
     return 0
 
 
